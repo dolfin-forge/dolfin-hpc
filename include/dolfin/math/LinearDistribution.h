@@ -5,8 +5,6 @@
 #include <dolfin/common/types.h>
 #include <dolfin/main/MPI.h>
 
-#include <cmath>
-
 namespace dolfin
 {
 
@@ -48,9 +46,10 @@ struct LinearDistribution
   ///
   inline size_t owner( size_t index ) const
   {
-    return static_cast< size_t >( std::max(
-      std::floor( ( real ) index / ( real )( L + 1 ) ),
-      std::floor( ( real )( ( real ) index - ( real ) R ) / ( real ) L ) ) );
+    // L==0 (global_size < card): all indices satisfy index < R*(L+1) = R = global_size,
+    // so the second branch (which would divide by zero) is never reached.
+    size_t const b = R * ( L + 1 );
+    return ( index < b ) ? index / ( L + 1 ) : R + ( index - b ) / L;
   }
 
   ///
@@ -58,12 +57,10 @@ struct LinearDistribution
   {
     this->global_size = global_size, this->card = card;
     this->rank   = rank;
-    this->L      = std::floor( ( real ) global_size / ( real ) card );
+    this->L      = global_size / card;
     this->R      = global_size % card;
     this->offset = rank * L + std::min( rank, R );
-    this->size =
-      std::floor( ( ( real ) global_size + ( real ) card - ( real ) rank - 1.0 )
-                  / ( real ) card );
+    this->size   = ( global_size + card - rank - 1 ) / card;
   }
 
   ///

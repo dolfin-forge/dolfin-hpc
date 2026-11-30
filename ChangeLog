@@ -1,4 +1,8 @@
 0.9.5-hpc [2021-05-20]
+ - fix LinearDistribution::owner and set to use pure integer arithmetic;
+   eliminates off-by-one at block boundaries under icpx -fp-model=fast
+   (heap-buffer-overflow in BinaryFile, Arrhenius icpx 2025.2, L1s/L2s meshes)
+ - add tests/math/LinearDistribution unit test (make check)
  - add support for Trilinos as an LA backend (uses Kokkos, Tpetra, Belos, Ifpack2 so far)
  - fix automatic mesh entity initialization for >=P2 forms
 0.9.4-hpc [2021-03-15]

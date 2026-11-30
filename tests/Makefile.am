@@ -5,6 +5,7 @@ SUBDIRS = common \
           la \
           log \
           main \
+          math \
           mesh \
           parameter
 
@@ -15,6 +16,7 @@ TESTS = common/exe \
         la/exe \
         log/exe \
         main/exe \
+        math/exe \
         mesh/exe \
         parameter/exe
 
